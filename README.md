@@ -1,9 +1,14 @@
 # Evidence-Aware Scope and Abstention (EASA)
 
-**Replication materials for versioned software documentation**  
-Muhammad Abdullah Ahmad · 29 December 2026 · Research in progress
+Muhammad Abdullah Ahmad · 30 December 2026
 
-A software manual and a sample configuration can give different defaults for the same setting. Which source matches the release-specific implementation? Separately, how much does retrieval help when the requested setting may be missing?
+## [Read the full EASA paper](./EASA-Preprint.md)
+
+**When the manual and sample disagree, which default can you trust?** Across 7,398 matched records from six projects, 38 provisional conflicts survived contextual review. Count each release separately and the sample matches the code more often, 21 to 16. Count each setting once and the manual leads, 7 to 5. A single setting, `pids_limit`, accounts for 11 sample matches.
+
+A second experiment asks when a system should decline to answer. On 1,156 generated questions, checking whether a setting existed in the requested release recovered 105 of the 133 additional correct decisions EASA made over a metadata filter. Direct lookup still led EASA by five decisions.
+
+[Author preprint](./EASA-Preprint.md) · [Conflict register](./EASA-Preprint.md#a-conflict-register-and-validation-protocol) · [Replication details](./EASA-Preprint.md#b-replication-details)
 
 ## Findings
 
@@ -12,7 +17,7 @@ A software manual and a sample configuration can give different defaults for the
 | Release-specific conflicts | 21 | 16 | 1 |
 | Distinct settings | 5 | 7 | 1 |
 
-A single setting accounts for 11 sample matches. The [pids_limit documentation report](https://github.com/podman-container-tools/container-libs/issues/1494) gives a traceable example. The counts concern initial values. Effective behaviour may depend on platform, overrides and runtime conditions. Of 42 original flags, three depended on cgroup version and one reflected an unset sentinel. The remaining 38 flags are provisional. Independent annotation is pending.
+The [pids_limit documentation report](https://github.com/podman-container-tools/container-libs/issues/1494) gives a traceable example. The counts concern initial values. Effective behaviour may depend on platform, overrides and runtime conditions. Of 42 original flags, three depended on cgroup version and one reflected an unset sentinel. The remaining 38 flags are provisional. One volunteer matched the study key on 122 of 165 items, close to chance given the label frequencies (κ = −0.0078). These ratings do not validate the conflict labels.
 
 | Method on 1,156 generated requests | Correct decisions |
 |---|---:|
@@ -75,4 +80,4 @@ python scikit.py --external-only
 python modern.py SmolLM2-135M-Instruct SmolLM2-360M-Instruct
 ```
 
-The release excludes downloaded manuals, model weights, volunteer files, individual human responses and the manuscript. The question index links to the original posts with screening paraphrases. Third-party terms remain applicable. No additional reuse license has been granted. AI tools assisted with implementation, analysis and editorial work.
+The release excludes downloaded manuals, model weights, volunteer files and individual human responses. The question index links to the original posts with screening paraphrases. Third-party terms remain applicable. No additional reuse license has been granted. AI tools assisted with implementation, analysis and editorial work.
